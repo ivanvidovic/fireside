@@ -297,7 +297,7 @@ a.buy:hover{color:var(--btn-ink)}
 /* ---------- order ---------- */
 #buy{display:grid;gap:12px}
 #buy[hidden]{display:none}
-.sizes{border:0;min-width:0}
+.sizes{min-width:0;margin:0;padding:0;border:0}
 .choices{display:flex;gap:8px;flex-wrap:wrap}
 .choices label{display:inline-flex;align-items:center;gap:6px;font:400 1.1rem/1 var(--pixel)}
 html.js .choices{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -315,17 +315,17 @@ html.holding .handle{cursor:grabbing}
 .sizes:has(input:focus-visible) .handle{outline:2px solid var(--accent);outline-offset:3px}
 .buy{width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;border:0;border-radius:28px;background:var(--btn);color:var(--btn-ink);font-weight:650;font-size:1.02rem;cursor:pointer;transition:background-color .2s}
 .buy:hover{background:var(--btn-hover)}
-/* Slider and button share one row; below ~300px of slider the button wraps under it. */
+/* The slider has the top row; the delivery pill and button share the row under it. Below ~300px of pill the button wraps under it. */
 .order-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.order-row .sizes{flex:1000 1 300px;min-width:0;margin:0;padding:0;border:0}
-.order-row .buy{flex:1 0 auto;width:auto;gap:12px;padding:0 24px}   /* natural width beside the slider; full width when it wraps to its own line */
+.order-row .delivery{flex:1000 1 300px}
+.order-row .buy{flex:1 0 auto;width:auto;gap:12px;padding:0 24px;font:400 1.1rem/1 var(--pixel);letter-spacing:.04em}   /* same type as the delivery pill beside it */   /* natural width beside the pill; full width when it wraps to its own line */
 /* Until a size is picked the button doesn't link anywhere; tapping it nudges the slider. */
 
 .checkout{list-style:none;display:grid;gap:8px}
 .checkout[hidden]{display:none}
 .checkout li{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}   /* no JS: pickup and shipping links side by side */
 .checkout a{display:block;padding:12px 14px;border:1px solid var(--rule-strong);text-decoration:none}
-/* Delivery: one pill split in two, under the slider and button; the chosen half fills like the size pill. */
+/* Delivery: one pill split in two, beside the Pre-order button; the chosen half fills in the button's colours. */
 .delivery{display:grid;grid-template-columns:1fr 1fr;min-width:0;margin:0;padding:0;border:1px solid var(--ink);border-radius:28px;overflow:hidden}
 .delivery label{position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 16px;cursor:pointer;font:400 1.1rem/1 var(--pixel);letter-spacing:.04em;color:var(--ink);text-align:center;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .delivery label+label{border-left:1px solid var(--ink)}

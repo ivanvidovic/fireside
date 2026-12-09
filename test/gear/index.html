@@ -71,7 +71,6 @@
     <p class="spec-big"><span class="price">$30</span> · Ether · Unisex S–2XL</p>
     <p class="sub">Shown as a 3D mockup. Photos of the printed sample and fit measurements are pending.</p>
     <form id="buy" hidden>
-      <div class="order-row">
       <fieldset class="sizes">
         <legend class="sr-only">Size (unisex)</legend>
         <!-- The radios are the real input (keyboard, screen readers); the slider drives them. -->
@@ -87,13 +86,14 @@
           <button class="handle" type="button" tabindex="-1"><span class="handle-label">Size</span><svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
         </div>
       </fieldset>
-      <button class="buy" type="submit" aria-disabled="true"><span>Pre-order</span><span aria-hidden="true">↗</span></button>
-      </div>
+      <div class="order-row">
       <fieldset class="delivery">
         <legend class="sr-only">Delivery</legend>
         <label><input type="radio" name="delivery" value="pickup" checked><span>Pickup · Free</span></label>
         <label><input type="radio" name="delivery" value="shipping"><span>Ship · $6</span></label>
       </fieldset>
+      <button class="buy" type="submit" aria-disabled="true"><span>Pre-order</span><span aria-hidden="true">↗</span></button>
+      </div>
       <p class="sr-only" role="status" id="buy-status"></p>
     </form>
     <!-- The only place the Stripe links live. With JavaScript off, these are the checkout. -->
