@@ -297,7 +297,7 @@ a.buy:hover{color:var(--btn-ink)}
 /* ---------- order ---------- */
 #buy{display:grid;gap:12px}
 #buy[hidden]{display:none}
-.sizes{border:0;min-width:0}
+.sizes{min-width:0;margin:0;padding:0;border:0}
 .choices{display:flex;gap:8px;flex-wrap:wrap}
 .choices label{display:inline-flex;align-items:center;gap:6px;font:400 1.1rem/1 var(--pixel)}
 html.js .choices{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -315,15 +315,23 @@ html.holding .handle{cursor:grabbing}
 .sizes:has(input:focus-visible) .handle{outline:2px solid var(--accent);outline-offset:3px}
 .buy{width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;border:0;border-radius:28px;background:var(--btn);color:var(--btn-ink);font-weight:650;font-size:1.02rem;cursor:pointer;transition:background-color .2s}
 .buy:hover{background:var(--btn-hover)}
-/* Slider and button share one row; below ~300px of slider the button wraps under it. */
+/* The slider has the top row; the delivery pill and button share the row under it. Below ~300px of pill the button wraps under it. */
 .order-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.order-row .sizes{flex:1000 1 300px;min-width:0;margin:0;padding:0;border:0}
-.order-row .buy{flex:1 0 auto;width:auto;gap:12px;padding:0 24px}   /* natural width beside the slider; full width when it wraps to its own line */
+.order-row .delivery{flex:1000 1 300px}
+.order-row .buy{flex:1 0 auto;width:auto;gap:12px;padding:0 24px;font:400 1.1rem/1 var(--pixel);letter-spacing:.04em}   /* same type as the delivery pill beside it */   /* natural width beside the pill; full width when it wraps to its own line */
 /* Until a size is picked the button doesn't link anywhere; tapping it nudges the slider. */
 
 .checkout{list-style:none;display:grid;gap:8px}
 .checkout[hidden]{display:none}
+.checkout li{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}   /* no JS: pickup and shipping links side by side */
 .checkout a{display:block;padding:12px 14px;border:1px solid var(--rule-strong);text-decoration:none}
+/* Delivery: one pill split in two, beside the Pre-order button; the chosen half fills in the button's colours. */
+.delivery{display:grid;grid-template-columns:1fr 1fr;min-width:0;margin:0;padding:0;border:1px solid var(--ink);border-radius:28px;overflow:hidden}
+.delivery label{position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 16px;cursor:pointer;font:400 1.1rem/1 var(--pixel);letter-spacing:.04em;color:var(--ink);text-align:center;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.delivery label+label{border-left:1px solid var(--ink)}
+.delivery input{position:absolute;opacity:0;pointer-events:none}
+.delivery label:has(input:checked){background:var(--btn);color:var(--btn-ink)}   /* instant, in the Pre-order button's colours; the sweep marks the change */
+.delivery:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}   /* keyboard focus ring, like the size pill's */
 .details{display:grid;gap:12px}
 .details div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:baseline}
 .details dt{font:400 .72rem/1.2 var(--pixel);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -358,7 +366,7 @@ img.rv-fade{animation:rv-fade .4s ease both}
 /* Theme switch: elements keep their own transitions off while the palette fades on the root (see the @property block). */
 html.theme-swap *,html.theme-swap *::before,html.theme-swap *::after{transition:none!important}
 /* Pre-order, desktop: the heading and price stand alone at the top left; below them the note and the details
-   (Blank, Pickup, Orders) share a row, lined up on their first line of text; the size slider and button sit under the note. */
+   (Blank, Pickup, Shipping, Orders) share a row, lined up on their first line of text; the size slider and button sit under the note. */
 @media (min-width:900px),(orientation:landscape) and (max-height:500px){
   .order-sec{grid-template-areas:"h ." "spec ." "sub details" "form details" "links details";grid-template-rows:auto auto auto auto 1fr;row-gap:0}
   .order-sec .stack-head{display:contents}
@@ -455,11 +463,11 @@ html.theme-swap *,html.theme-swap *::before,html.theme-swap *::after{transition:
    (plain white on the dark day-theme button, added light on the light night-theme button). */
 .size-sparks{position:absolute;z-index:4;pointer-events:none}
 .buy{position:relative;overflow:hidden}
-.buy::after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-110%);
+.buy::after,.delivery label::after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-110%);
   background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.3) 50%,transparent 75%)}
-:root:not([data-scheme=light]) .buy::after{mix-blend-mode:plus-lighter;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.55) 50%,transparent 75%)}   /* light button (night): added light */
-.buy.wake::after{animation:buy-sweep .75s cubic-bezier(.3,.6,.2,1)}
+:root:not([data-scheme=light]) .buy::after,:root:not([data-scheme=light]) .delivery label::after{mix-blend-mode:plus-lighter;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.55) 50%,transparent 75%)}   /* light button (night): added light */
+.buy.wake::after,.delivery label.wake::after{animation:buy-sweep .75s cubic-bezier(.3,.6,.2,1)}
 .buy.wake>span:last-child{animation:buy-nudge .5s cubic-bezier(.3,.6,.2,1)}
 @keyframes buy-sweep{to{transform:translateX(110%)}}
 @keyframes buy-nudge{40%{transform:translate(3px,-3px)}}
-@media (prefers-reduced-motion:reduce){.buy.wake::after,.buy.wake>span:last-child{animation:none}}
+@media (prefers-reduced-motion:reduce){.buy.wake::after,.delivery label.wake::after,.buy.wake>span:last-child{animation:none}}
