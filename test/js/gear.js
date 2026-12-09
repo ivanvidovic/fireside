@@ -15,16 +15,17 @@ let shirt=null;
 (function order(){
   const form=document.getElementById('buy'),links=document.getElementById('checkout-links'),status=document.getElementById('buy-status');
   // The fallback links are the single source of the Stripe URLs.
-  const urls=new Map([...links.querySelectorAll('a[data-size]')].map(a=>[a.dataset.size,a.href]));
+  const urls=new Map([...links.querySelectorAll('a[data-size]')].map(a=>[a.dataset.delivery+':'+a.dataset.size,a.href]));
   const size=()=>new FormData(form).get('size');
+  const url=()=>urls.get(new FormData(form).get('delivery')+':'+size());   // pickup or shipping link for the chosen size
   links.hidden=true;form.hidden=false;form.noValidate=true;   // the slider nudge replaces the browser's bubble
   const slider=installSizeSlider(form);installSizeMagic(form);
   const buy=form.querySelector('.buy');
-  const ready=()=>buy.setAttribute('aria-disabled',size()?'false':'true');
+  const ready=()=>buy.setAttribute('aria-disabled',url()?'false':'true');
   form.addEventListener('change',()=>{status.textContent='';ready();});ready();
   form.addEventListener('submit',e=>{
-    e.preventDefault();const url=urls.get(size());
-    if(url){location.assign(url);return;}
+    e.preventDefault();const to=url();
+    if(to){location.assign(to);return;}
     if(size()){status.textContent=`${size()} checkout isn’t open yet.`;return;}   // a size with no Stripe link yet
     status.textContent='Choose a size first.';slider.nudge();form.querySelector('input').focus({preventScroll:true});
   });

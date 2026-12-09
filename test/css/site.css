@@ -323,7 +323,15 @@ html.holding .handle{cursor:grabbing}
 
 .checkout{list-style:none;display:grid;gap:8px}
 .checkout[hidden]{display:none}
+.checkout li{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}   /* no JS: pickup and shipping links side by side */
 .checkout a{display:block;padding:12px 14px;border:1px solid var(--rule-strong);text-decoration:none}
+/* Delivery: one pill split in two, under the slider and button; the chosen half fills like the size pill. */
+.delivery{display:grid;grid-template-columns:1fr 1fr;min-width:0;margin:0;padding:0;border:1px solid var(--ink);border-radius:28px;overflow:hidden}
+.delivery label{position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 16px;cursor:pointer;font:400 1.1rem/1 var(--pixel);letter-spacing:.04em;color:var(--ink);text-align:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .25s var(--ease),color .25s var(--ease)}
+.delivery label+label{border-left:1px solid var(--ink)}
+.delivery input{position:absolute;opacity:0;pointer-events:none}
+.delivery label:has(input:checked){background:var(--ink);color:var(--bg)}
+.delivery label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-4px;border-radius:24px}
 .details{display:grid;gap:12px}
 .details div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:baseline}
 .details dt{font:400 .72rem/1.2 var(--pixel);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -358,7 +366,7 @@ img.rv-fade{animation:rv-fade .4s ease both}
 /* Theme switch: elements keep their own transitions off while the palette fades on the root (see the @property block). */
 html.theme-swap *,html.theme-swap *::before,html.theme-swap *::after{transition:none!important}
 /* Pre-order, desktop: the heading and price stand alone at the top left; below them the note and the details
-   (Blank, Pickup, Orders) share a row, lined up on their first line of text; the size slider and button sit under the note. */
+   (Blank, Pickup, Shipping, Orders) share a row, lined up on their first line of text; the size slider and button sit under the note. */
 @media (min-width:900px),(orientation:landscape) and (max-height:500px){
   .order-sec{grid-template-areas:"h ." "spec ." "sub details" "form details" "links details";grid-template-rows:auto auto auto auto 1fr;row-gap:0}
   .order-sec .stack-head{display:contents}
