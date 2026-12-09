@@ -327,11 +327,11 @@ html.holding .handle{cursor:grabbing}
 .checkout a{display:block;padding:12px 14px;border:1px solid var(--rule-strong);text-decoration:none}
 /* Delivery: one pill split in two, under the slider and button; the chosen half fills like the size pill. */
 .delivery{display:grid;grid-template-columns:1fr 1fr;min-width:0;margin:0;padding:0;border:1px solid var(--ink);border-radius:28px;overflow:hidden}
-.delivery label{position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 16px;cursor:pointer;font:400 1.1rem/1 var(--pixel);letter-spacing:.04em;color:var(--ink);text-align:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .25s var(--ease),color .25s var(--ease)}
+.delivery label{position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 16px;cursor:pointer;font:400 1.1rem/1 var(--pixel);letter-spacing:.04em;color:var(--ink);text-align:center;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .delivery label+label{border-left:1px solid var(--ink)}
 .delivery input{position:absolute;opacity:0;pointer-events:none}
-.delivery label:has(input:checked){background:var(--ink);color:var(--bg)}
-.delivery label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-4px;border-radius:24px}
+.delivery label:has(input:checked){background:var(--btn);color:var(--btn-ink)}   /* instant, in the Pre-order button's colours; the sweep marks the change */
+.delivery:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}   /* keyboard focus ring, like the size pill's */
 .details{display:grid;gap:12px}
 .details div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:baseline}
 .details dt{font:400 .72rem/1.2 var(--pixel);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -463,11 +463,11 @@ html.theme-swap *,html.theme-swap *::before,html.theme-swap *::after{transition:
    (plain white on the dark day-theme button, added light on the light night-theme button). */
 .size-sparks{position:absolute;z-index:4;pointer-events:none}
 .buy{position:relative;overflow:hidden}
-.buy::after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-110%);
+.buy::after,.delivery label::after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-110%);
   background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.3) 50%,transparent 75%)}
-:root:not([data-scheme=light]) .buy::after{mix-blend-mode:plus-lighter;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.55) 50%,transparent 75%)}   /* light button (night): added light */
-.buy.wake::after{animation:buy-sweep .75s cubic-bezier(.3,.6,.2,1)}
+:root:not([data-scheme=light]) .buy::after,:root:not([data-scheme=light]) .delivery label::after{mix-blend-mode:plus-lighter;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.55) 50%,transparent 75%)}   /* light button (night): added light */
+.buy.wake::after,.delivery label.wake::after{animation:buy-sweep .75s cubic-bezier(.3,.6,.2,1)}
 .buy.wake>span:last-child{animation:buy-nudge .5s cubic-bezier(.3,.6,.2,1)}
 @keyframes buy-sweep{to{transform:translateX(110%)}}
 @keyframes buy-nudge{40%{transform:translate(3px,-3px)}}
-@media (prefers-reduced-motion:reduce){.buy.wake::after,.buy.wake>span:last-child{animation:none}}
+@media (prefers-reduced-motion:reduce){.buy.wake::after,.delivery label.wake::after,.buy.wake>span:last-child{animation:none}}

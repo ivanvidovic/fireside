@@ -135,12 +135,13 @@ function installSizeSlider(form){
 
 /* ---------------- size chosen: embers and a wake-up ---------------- */
 // Embers burst off the pill where it lands (the same embers as the Meetups fire, js/ember.js), and the
-// Pre-order button wakes with one sweep of light. A new choice restarts the sweep. Off with reduced motion.
+// Pre-order button wakes with one sweep of light; choosing Pickup or Ship sweeps that half the same way. Off with reduced motion.
 function installSizeMagic(form){
   if(reduced)return;
   const el=form.querySelector('.slider'),buy=form.querySelector('.buy'),radios=[...form.querySelectorAll('input[name=size]')];
   const rnd=(a,b)=>a+Math.random()*(b-a);
   let wakeTimer=0;
+  const sweep=el=>{el.classList.remove('wake');void el.offsetWidth;el.classList.add('wake');clearTimeout(el.sweepEnd);el.sweepEnd=setTimeout(()=>el.classList.remove('wake'),900);};
   // embers: one canvas over the order area, alive only while sparks are in the air
   const cv=document.createElement('canvas');cv.className='size-sparks';cv.setAttribute('aria-hidden','true');document.body.append(cv);
   const g=cv.getContext('2d');let sparks=[],raf=0,last=0,box=null;
@@ -200,6 +201,7 @@ function installSizeMagic(form){
     if(!raf)g.clearRect(0,0,box.w,box.h);
   }
   form.addEventListener('change',e=>{
+    if(e.target.name==='delivery'){sweep(e.target.closest('label'));return;}   // Pickup / Ship: the chosen half gets the same sweep
     const i=radios.indexOf(e.target);if(i<0)return;
     clearTimeout(wakeTimer);buy.classList.remove('wake');
     const ticks=[...el.querySelectorAll('.tick')];if(!ticks[i])return;
@@ -208,7 +210,7 @@ function installSizeMagic(form){
     const tr=ticks[i].getBoundingClientRect(),hr=el.querySelector('.handle').getBoundingClientRect();
     spark(tr.left+tr.width/2+scrollX-box.left,hr.top+hr.height/2+scrollY-box.top,hr.width,hr.height);
     // then the button wakes
-    wakeTimer=setTimeout(()=>{buy.classList.remove('wake');void buy.offsetWidth;buy.classList.add('wake');setTimeout(()=>buy.classList.remove('wake'),900);},260);
+    wakeTimer=setTimeout(()=>sweep(buy),260);
   });
   addEventListener('resize',()=>{if(raf)place();});
 }
